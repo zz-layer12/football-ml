@@ -44,9 +44,13 @@ ot["gy"] = ot.y + (ot.end_y - ot.y) * t.clip(upper=3)
 ot["gz"] = ot.end_z * t.clip(upper=3)
 ot = ot[ot.gy.between(34, 46) & ot.gz.between(0, 3.5)]
 ot["off_c"] = (ot.gy - GOAL_Y).abs()
-F = ot[["off_c", "gz", "dist", "angle", "header", "xg"]]
-ot["psxg"] = cross_val_predict(HistGradientBoostingClassifier(max_depth=4, learning_rate=.05,
-                               max_iter=300), F, ot.goal, cv=5, method="predict_proba")[:, 1]
+# height as three bands (low / middle / high). Exact heights leak the outcome: a saved shot's end point is where the
+# keeper touched it, recorded in 0.1-yard steps, so a model on exact z learns "these heights mean saved" (AUC 0.98).
+ot["gz_band"] = np.select([ot.gz < 0.5, ot.gz < 1.5], [0, 1], 2)
+F = ot[["off_c", "gz_band", "dist", "angle", "header", "xg"]]
+ot["psxg"] = cross_val_predict(HistGradientBoostingClassifier(max_depth=4, learning_rate=.05, max_iter=300,
+                               min_samples_leaf=100, monotonic_cst=[1, 0, -1, 0, 0, 1]),
+                               F, ot.goal, cv=5, method="predict_proba")[:, 1]
 print(f"\n[PSxG] {len(ot)} on-target shots, AUC {roc_auc_score(ot.goal, ot.psxg):.3f} "
       f"(xG alone on same shots {roc_auc_score(ot.goal, ot.xg):.3f})")
 ot["zone"] = np.select([(ot.off_c > 2.2) & (ot.gz > 1.3), ot.off_c > 2.2, ot.gz > 1.3],
