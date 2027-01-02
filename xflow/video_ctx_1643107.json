@@ -1,0 +1,103 @@
+{
+ "_about": "Bayern 6-1 Werder 2022-11-08, 27:45-27:55 (EP01 opening goal). Opta has no player positions, so the StatsBomb-360-style context (CTX360, StatsBomb yards) is read off the broadcast frames. The shot: Gnabry's first-time finish from ~10 m with Pavlenka beaten and on the ground, nobody between ball and goal. xg = goal rate of StatsBomb open-play footed shots 6-13 yd out with the keeper outside the ball-post-post triangle and no defender in it (0.62 at 6-10 yd, 0.46 at 8-13 yd; Gnabry was ~11 yd out, central: 0.6); psxg: on target into an empty net.",
+ "rows": [
+  {
+   "t": 1667.0,
+   "player": "Eric Choupo-Moting",
+   "type": "take_on",
+   "ctx": {
+    "ahead": 6,
+    "n_opp": 9,
+    "near": 2,
+    "cone": 3,
+    "kd": 8,
+    "vis_ahead": 0.5
+   }
+  },
+  {
+   "t": 1668.5,
+   "player": "Eric Choupo-Moting",
+   "type": "dribble",
+   "ctx": {
+    "ahead": 5,
+    "n_opp": 9,
+    "near": 1,
+    "cone": 2,
+    "kd": 8,
+    "vis_ahead": 0.5
+   }
+  },
+  {
+   "t": 1670.0,
+   "player": "Eric Choupo-Moting",
+   "type": "pass",
+   "ctx": {
+    "ahead": 3,
+    "n_opp": 8,
+    "near": 1,
+    "cone": 1,
+    "kd": 10,
+    "vis_ahead": 0.5
+   }
+  },
+  {
+   "t": 1672.0,
+   "player": "Leroy Sané",
+   "type": "dribble",
+   "ctx": {
+    "ahead": 1,
+    "n_opp": 5,
+    "near": 1,
+    "cone": 0,
+    "kd": 12,
+    "vis_ahead": 0.6
+   }
+  },
+  {
+   "t": 1674.0,
+   "player": "Leroy Sané",
+   "type": "pass",
+   "ctx": {
+    "ahead": 1,
+    "n_opp": 3,
+    "near": 2,
+    "cone": 0,
+    "kd": 8,
+    "vis_ahead": 0.6
+   }
+  },
+  {
+   "t": 1675.0,
+   "player": "Serge Gnabry",
+   "type": "shot",
+   "ctx": {
+    "ahead": 0,
+    "n_opp": 3,
+    "near": 1,
+    "cone": 0,
+    "kd": 9,
+    "vis_ahead": 0.6
+   },
+   "xg": 0.6,
+   "psxg": 0.97
+  }
+ ],
+ "by_hand_used_in_video": {
+  "_about": "2027-01-01, the user's breakdown: xFlow's rule (value = rise in the chance, the receiver of a completed pass gets 0.25 of it) with chances read off the video, because the model (labels = location-only xG) undervalues the 1v1. The model run with the video context above gave Choupo-Moting +0.03, Sané +0.12 carry / +0.44 pass, Gnabry +0.37.",
+  "chances": {
+   "before Choupo-Moting": 0.0,
+   "after his take-on": 0.02,
+   "Sané 1v1 on receiving": 0.4,
+   "Gnabry, empty net": 0.8,
+   "PSxG of the shot": 0.97
+  },
+  "credit": {
+   "Goretzka pass": 0.01,
+   "Choupo-Moting take-on": 0.02,
+   "Choupo-Moting through ball": 0.38,
+   "Sané carry": 0.0,
+   "Sané square pass": 0.3,
+   "Gnabry": "0.10 + 0.17 finish = 0.27"
+  }
+ }
+}
